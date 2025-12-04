@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reward Summary</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(140deg, #0A1837, #132350, #1E2F5E);
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card {
+    width: 380px;
+    background: rgba(255,255,255,0.10);
+    padding: 25px;
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    color:white;
+}
+
+.reward-item {
+    background: rgba(255,255,255,0.12);
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.reward-item h3 {
+    margin: 0;
+    font-size:1.2rem;
+}
+
+.back {
+    display:block;
+    margin-top:18px;
+    color:#7effce;
+    text-decoration:underline;
+    font-size:0.95rem;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2 style="text-align:center; margin-bottom:20px;">Your Monthly Rewards</h2>
+
+    {% for r in rewards %}
+    <div class="reward-item">
+        <h3>{{ r.month }}</h3>
+        <p>Saved: ${{ r.saved_amount }}</p>
+        <p>Selected Reward: {{ r.reward_item }}</p>
+    </div>
+    {% empty %}
+    <p style="text-align:center; opacity:.75;">No saved rewards yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'reward' %}" class="back">← Back to Reward Panel</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Finance Panel</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(140deg, #0A1837, #132350, #1E2F5E);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .card {
+            width: 330px;
+            background: rgba(255,255,255,0.08);
+            padding: 35px 28px;
+            border-radius: 18px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.30);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e9ecff;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 14px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 0.95rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+        }
+
+        input::placeholder {
+            color: #d1d1d1;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #00C27A;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: .25s;
+        }
+
+        .login-btn:hover {
+            background: #00a969;
+        }
+
+        .bottom-text {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            color: #cfd7ff;
+        }
+
+        .bottom-text a {
+            color: #7effce;
+            text-decoration: none;
+        }
+
+        .error-box {
+            background: rgba(255, 80, 80, 0.25);
+            padding: 8px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Welcome Back</h2>
+
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button class="login-btn" type="submit">Login</button>
+        </form>
+
+        <div class="bottom-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create one</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward Planner</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(140deg, #0A1837, #132350, #1E2F5E);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: #e7eaff;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .month-card {
+            background: rgba(255,255,255,0.12);
+            padding: 18px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .month-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e9eaff;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        input::placeholder { color: #dcdcdc; }
+        option { color: black; }
+
+        .save-btn {
+            width: 100%;
+            padding: 10px;
+            background: #00C27A;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .25s;
+        }
+
+        .save-btn:hover { background: #00a969; }
+
+        /* Message */
+        .msg {
+            text-align:center;
+            margin-top:25px;
+            font-size:1rem;
+            color:#ff8b8b;
+        }
+
+        /* View Rewards Link */
+        .view-link {
+            text-align:center;
+            margin-top:10px;
+        }
+
+        .view-link a {
+            color:#7effce;
+            font-size:1.1rem;
+            text-decoration:underline;
+            font-weight:600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="content">
+
+    <h1>Savings Planner</h1>
+
+    <div class="grid">
+
+        {% for month in months %}
+        <form method="POST" class="month-card">
+            {% csrf_token %}
+
+            <div class="month-name">{{ month }}</div>
+
+            <input type="number" name="saved" placeholder="Saved ($)" required>
+
+            <select name="reward">
+                <option value="Phone">📱 Phone</option>
+                <option value="Clothes">👕 Clothes</option>
+                <option value="Laptop">💻 Laptop</option>
+                <option value="Accessories">⌚ Accessories</option>
+                <option value="Vacation">✈️ Vacation</option>
+            </select>
+
+            <input type="hidden" name="month" value="{{ month }}">
+
+            <button type="submit" class="save-btn">Save</button>
+        </form>
+        {% endfor %}
+
+    </div>
+
+    {% if message %}
+    <div class="msg">{{ message }}</div>
+    {% endif %}
+
+    <div class="view-link">
+        <a href="{% url 'rewardview' %}">View Saved Rewards →</a>
+        
+    </div>
+
+</div>
+
+</body>
+</html>

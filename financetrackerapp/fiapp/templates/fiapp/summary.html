@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Chart</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(140deg, #0A1837, #132350, #1E2F5E);
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chart-card {
+            width: 350px;
+            background: rgba(255,255,255,0.10);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+
+        canvas {
+            margin-top: 10px;
+        }
+
+        a {
+            color: #9fcaff;
+            text-decoration: underline;
+            display: block;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="chart-card">
+    <h2>Personalized Summary</h2>
+
+    <canvas id="financeChart"></canvas>
+
+    <a href="{% url 'expenses' %}"
+   style="
+        font-size:0.95rem;
+        color:#00E2A4;
+        text-decoration:none;
+        font-weight:600;
+        padding:6px 10px;
+        border-radius:8px;
+        transition:0.25s ease;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        margin-top:20px;
+   "
+   onmouseover="this.style.transform='translateX(-4px)'; 
+                this.style.color='#4dffca';"
+   onmouseout="this.style.transform='translateX(0)'; 
+               this.style.color='#00E2A4';">
+    <span style="font-size:1.1rem;">↖</span>
+    Back to Expenses
+</a>
+</div>
+
+<script>
+    const salary = {{ salary }};
+    const spent = {{ spent }};
+
+    const ctx = document.getElementById('financeChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ["Salary", "Spent"],
+            datasets: [{
+                data: [salary, spent],
+                backgroundColor: [
+                    "rgba(0, 194, 122, 0.9)",
+                    "rgba(255, 90, 90, 0.9)"
+                ],
+                borderColor: "rgba(255,255,255,0.3)",
+                borderWidth: 2,
+                hoverOffset: 10,
+            }]
+        },
+        options: {
+            cutout: "70%",
+            plugins: {
+                legend: {
+                    labels: { color: "#fff" }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
